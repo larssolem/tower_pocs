@@ -1,0 +1,12 @@
+; Engine configuration file.
+
+[application]
+
+config/name="Tower Defence - WS Kotlin"
+run/main_scene="res://scenes/game.tscn"
+config/features=PackedStringArray("4.6")
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=564

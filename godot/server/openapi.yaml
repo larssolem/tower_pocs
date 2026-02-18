@@ -1,0 +1,207 @@
+openapi: 3.0.3
+info:
+  title: Tower Defence API
+  description: REST API for the Tower Defence game (Godot POC). Provides feature parity with the desktop UI.
+  version: 1.0.0
+tags:
+  - name: game
+    description: Tower Defence game operations
+paths:
+  /state:
+    get:
+      tags:
+        - game
+      summary: Get current game state
+      description: >-
+        Returns a full snapshot of the current game state including grid, towers,
+        enemies, projectiles, gold, lives, and wave number.
+      operationId: getState
+      responses:
+        "200":
+          description: Current game state snapshot
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GameSnapshot"
+  /tower:
+    post:
+      tags:
+        - game
+      summary: Place a tower
+      description: >-
+        Places a new tower at the specified grid coordinates. The tile must be
+        buildable and the player must have enough gold. Cost depends on tower type.
+      operationId: placeTower
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlaceTowerRequest"
+      responses:
+        "202":
+          description: Tower placement queued
+  /tower/upgrade:
+    post:
+      tags:
+        - game
+      summary: Upgrade a tower
+      description: >-
+        Upgrades the tower at the specified grid coordinates. The tower must exist,
+        be below max level (3), and the player must have enough gold.
+        Upgrade cost is base cost multiplied by current level.
+      operationId: upgradeTower
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpgradeTowerRequest"
+      responses:
+        "202":
+          description: Tower upgrade queued
+components:
+  schemas:
+    TowerType:
+      type: string
+      enum:
+        - GATLING
+        - SNIPER
+        - CANNON
+    PlaceTowerRequest:
+      type: object
+      required:
+        - x
+        - "y"
+      properties:
+        x:
+          type: integer
+          description: Grid x coordinate for the tower
+        "y":
+          type: integer
+          description: Grid y coordinate for the tower
+        towerType:
+          $ref: "#/components/schemas/TowerType"
+          description: Type of tower to place (defaults to GATLING)
+    UpgradeTowerRequest:
+      type: object
+      required:
+        - x
+        - "y"
+      properties:
+        x:
+          type: integer
+          description: Grid x coordinate of the tower to upgrade
+        "y":
+          type: integer
+          description: Grid y coordinate of the tower to upgrade
+    Position:
+      type: object
+      properties:
+        x:
+          type: integer
+        "y":
+          type: integer
+    TileType:
+      type: string
+      enum:
+        - PATH
+        - BUILDABLE
+        - BLOCKED
+    Tower:
+      type: object
+      properties:
+        pos:
+          $ref: "#/components/schemas/Position"
+        towerType:
+          $ref: "#/components/schemas/TowerType"
+        range:
+          type: number
+          format: float
+        damage:
+          type: number
+          format: float
+        fireRate:
+          type: number
+          format: float
+        cost:
+          type: integer
+        splashRadius:
+          type: number
+          format: float
+        level:
+          type: integer
+    Enemy:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        pathIndex:
+          type: number
+          format: float
+        hp:
+          type: number
+          format: float
+        maxHp:
+          type: number
+          format: float
+        speed:
+          type: number
+          format: float
+    Projectile:
+      type: object
+      properties:
+        x:
+          type: number
+          format: float
+        "y":
+          type: number
+          format: float
+        targetId:
+          type: integer
+          format: int64
+        damage:
+          type: number
+          format: float
+        speed:
+          type: number
+          format: float
+        splashRadius:
+          type: number
+          format: float
+    GameSnapshot:
+      type: object
+      properties:
+        grid:
+          type: array
+          items:
+            type: array
+            items:
+              $ref: "#/components/schemas/TileType"
+        path:
+          type: array
+          items:
+            $ref: "#/components/schemas/Position"
+        towers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Tower"
+        enemies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Enemy"
+        projectiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Projectile"
+        gold:
+          type: integer
+        lives:
+          type: integer
+        wave:
+          type: integer
+        gridWidth:
+          type: integer
+        gridHeight:
+          type: integer

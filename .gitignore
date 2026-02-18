@@ -1,0 +1,17 @@
+# IDEs
+.idea/
+
+# Godot
+.godot/
+*.uid
+
+# GDExtension build output
+godot-gdext-rust/godot/bin/
+
+# Rust
+**/target/
+Cargo.lock
+
+# Gradle / Kotlin
+.gradle/
+**/build/

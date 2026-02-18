@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cg4m7v0h1w0qx"]
+
+[ext_resource type="Script" uid="uid://cgikifeo8ean7" path="res://ui/game.gd" id="1_game"]
+
+[node name="Game" type="Node2D" unique_id=621802589]
+script = ExtResource("1_game")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2051500313]
+layer = 10
+
+[node name="WaveLabel" type="Label" parent="HUD" unique_id=848754284]
+offset_left = 4.0
+offset_top = 540.0
+offset_right = 150.0
+offset_bottom = 560.0
+text = "Wave: 1"
+
+[node name="GoldLabel" type="Label" parent="HUD" unique_id=832303307]
+offset_left = 593.0
+offset_top = 539.0
+offset_right = 733.0
+offset_bottom = 562.0
+text = "Gold: 150"
+
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=2126361760]
+offset_left = 506.0
+offset_top = 541.0
+offset_right = 580.0
+offset_bottom = 564.0
+text = "Lives: 10"
+
+[node name="InfoLabel" type="Label" parent="HUD" unique_id=566215969]
+offset_left = 82.0
+offset_top = 546.0
+offset_right = 798.0
+offset_bottom = 564.0
+theme_override_font_sizes/font_size = 11
+text = "[1] Gatling [2] Sniper [3] Cannon | Right-click: upgrade"
